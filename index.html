@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Digitron Automation — Builders of intelligent systems</title>
+    <!-- Bootstrap 5 with responsive grid -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #fafcff;
+            color: #162b3a;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Professional Color Palette */
+        :root {
+            --primary: #0c3348;      /* Deep teal-blue */
+            --secondary: #d4512c;     /* Warm terracotta */
+            --accent: #2a7f6b;        /* Sage green */
+            --light: #f5f7fc;
+            --white: #ffffff;
+            --text-dark: #1e2f3a;
+            --text-muted: #5b6f82;
+        }
+
+        /* Responsive Typography */
+        html {
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+        }
+
+        /* Custom Cursor - removed for mobile */
+        @media (min-width: 992px) {
+            .custom-cursor {
+                width: 10px;
+                height: 10px;
+                background: var(--secondary);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                transition: transform 0.1s;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        /* Navigation - Fully Responsive */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 0;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s;
+        }
+        
+        @media (min-width: 992px) {
+            .navbar {
+                padding: 1.2rem 0;
+            }
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary) !important;
+            letter-spacing: -0.5px;
+        }
+        
+        @media (min-width: 576px) {
+            .navbar-brand {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .navbar-brand {
+                font-size: 2rem;
+            }
+        }
+
+        .navbar-brand span {
+            color: var(--secondary);
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 0.5rem;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            padding: 0.5rem 0 !important;
+            margin: 0 0.5rem;
+            position: relative;
+            text-align: center;
+        }
+        
+        @media (min-width: 992px) {
+            .nav-link {
+                margin: 0 1.2rem;
+            }
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        @media (max-width: 991px) {
+            .nav-link::after {
+                display: none;
+            }
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: white;
+                padding: 1rem;
+                border-radius: 20px;
+                margin-top: 1rem;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            }
+        }
+
+        /* Hero Section - Fully Responsive */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 80px 0 60px;
+        }
+        
+        @media (min-width: 768px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.3);
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-position: 30% center;
+            }
+        }
+
+        .hero-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(12, 51, 72, 0.9) 0%, rgba(212, 81, 44, 0.7) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            width: 100%;
+            padding: 0 15px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 576px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+        }
+
+        .hero .highlight {
+            color: #ffb347;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        @media (min-width: 576px) {
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .hero p {
+                font-size: 1.3rem;
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.85rem;
+        }
+        
+        @media (min-width: 576px) {
+            .hero-badge {
+                padding: 0.8rem 2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .btn-primary-custom {
+            background: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 15px 30px rgba(212, 81, 44, 0.3);
+            width: 100%;
+            text-align: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        @media (min-width: 576px) {
+            .btn-primary-custom {
+                width: auto;
+                padding: 1rem 2.5rem;
+                margin-bottom: 0;
+            }
+        }
+
+        .btn-primary-custom:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        @media (min-width: 576px) {
+            .btn-outline-custom {
+                width: auto;
+                padding: 1rem 2.5rem;
+                margin-left: 1rem;
+            }
+        }
+
+        .btn-outline-custom:hover {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+        }
+
+        /* Stats Section - Responsive */
+        .stats {
+            padding: 3rem 0;
+            background: white;
+        }
+        
+        @media (min-width: 768px) {
+            .stats {
+                padding: 4rem 0;
+            }
+        }
+
+        .stat-item {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-item {
+                margin-bottom: 0;
+            }
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+        
+        @media (min-width: 576px) {
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .stat-number {
+                font-size: 3rem;
+            }
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Section Headers - Responsive */
+        .section-tag {
+            color: var(--secondary);
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section-tag {
+                font-size: 0.8rem;
+                letter-spacing: 3px;
+            }
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        @media (min-width: 576px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section-subtitle {
+                font-size: 1.1rem;
+                margin: 0 auto 3rem;
+            }
+        }
+
+        /* About Section - Responsive */
+        .about {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f7fc 100%);
+            position: relative;
+        }
+        
+        @media (min-width: 768px) {
+            .about {
+                padding: 6rem 0;
+            }
+        }
+
+        .about-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212,81,44,0.03) 0%, transparent 70%);
+        }
+        
+        @media (min-width: 768px) {
+            .about-pattern {
+                width: 400px;
+                height: 400px;
+            }
+        }
+
+        .about-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f6;
+            margin-top: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .about-card {
+                padding: 2.5rem;
+                margin-top: 0;
+            }
+        }
+
+        .about-img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .about-img {
+                margin-top: 0;
+            }
+        }
+
+        .expertise-pill {
+            display: inline-block;
+            background: #f0f3f9;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            margin: 0.2rem;
+            font-size: 0.85rem;
+        }
+        
+        @media (min-width: 768px) {
+            .expertise-pill {
+                padding: 0.6rem 1.5rem;
+                margin: 0.3rem;
+            }
+        }
+
+        /* Capabilities Grid - Responsive */
+        .capabilities {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        @media (min-width: 768px) {
+            .capabilities {
+                padding: 6rem 0;
+            }
+        }
+
+        .capability-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 576px) {
+            .capability-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .capability-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .capability-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .capability-card {
+                padding: 2.5rem;
+            }
+        }
+
+        .capability-card:nth-child(1) {
+            background: linear-gradient(145deg, white, #fff5f0);
+        }
+        .capability-card:nth-child(2) {
+            background: linear-gradient(145deg, white, #f0f7ff);
+        }
+        .capability-card:nth-child(3) {
+            background: linear-gradient(145deg, white, #f0faf5);
+        }
+        .capability-card:nth-child(4) {
+            background: linear-gradient(145deg, white, #faf0ff);
+        }
+        .capability-card:nth-child(5) {
+            background: linear-gradient(145deg, white, #fff0f5);
+        }
+        .capability-card:nth-child(6) {
+            background: linear-gradient(145deg, white, #f0f5fa);
+        }
+
+        .capability-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+            transform-origin: left;
+        }
+
+        .capability-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .capability-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(12, 51, 72, 0.08);
+        }
+
+        .capability-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+        
+        @media (min-width: 768px) {
+            .capability-icon {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        .capability-icon i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+        
+        @media (min-width: 768px) {
+            .capability-icon i {
+                font-size: 2rem;
+            }
+        }
+
+        .capability-card h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        @media (min-width: 768px) {
+            .capability-card h4 {
+                font-size: 1.4rem;
+            }
+        }
+
+        .tech-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-pill {
+            background: rgba(12, 51, 72, 0.05);
+            color: var(--primary);
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        @media (min-width: 768px) {
+            .tech-pill {
+                padding: 0.3rem 1rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Industries Section - Responsive */
+        .industries {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a4a66 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .industries {
+                padding: 6rem 0;
+            }
+        }
+
+        .industries-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .industries .section-title {
+            color: white;
+        }
+
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @media (min-width: 576px) {
+            .industry-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .industry-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        .industry-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem 0.5rem;
+            text-align: center;
+            color: white;
+            transition: 0.4s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        @media (min-width: 768px) {
+            .industry-card {
+                padding: 2rem 1rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        .industry-card:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+
+        /* IoT Section - Responsive */
+        .iot-section {
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .iot-section {
+                padding: 6rem 0;
+            }
+        }
+
+        .iot-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.2);
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .iot-bg {
+                background-position: 30% center;
+            }
+        }
+
+        .iot-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(12, 51, 72, 0.95) 0%, rgba(212, 81, 44, 0.85) 100%);
+            z-index: -1;
+        }
+
+        .iot-section .section-title {
+            color: white;
+        }
+
+        .iot-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 576px) {
+            .iot-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .iot-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .iot-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            transition: 0.4s;
+        }
+        
+        @media (min-width: 768px) {
+            .iot-card {
+                padding: 2.5rem;
+            }
+        }
+
+        .iot-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .iot-card i {
+            font-size: 2rem;
+            color: #ffb347;
+            margin-bottom: 1.2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .iot-card i {
+                font-size: 2.5rem;
+            }
+        }
+
+        .iot-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Projects Section - with Images */
+        .projects {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        @media (min-width: 768px) {
+            .projects {
+                padding: 6rem 0;
+            }
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 576px) {
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .project-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+            transition: 0.4s;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        
+        @media (min-width: 992px) {
+            .project-card:nth-child(2) {
+                transform: translateY(20px);
+            }
+            .project-card:nth-child(4) {
+                transform: translateY(20px);
+            }
+            .project-card:nth-child(5) {
+                transform: translateY(-20px);
+            }
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 40px 80px rgba(12, 51, 72, 0.1);
+        }
+        
+        @media (max-width: 991px) {
+            .project-card:hover {
+                transform: translateY(-5px) scale(1.01);
+            }
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary), #2a7f6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        @media (min-width: 768px) {
+            .project-image {
+                height: 240px;
+            }
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-image i {
+            font-size: 4rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .project-content {
+                padding: 2rem;
+            }
+        }
+
+        .project-tag {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        
+        @media (min-width: 768px) {
+            .project-tag {
+                font-size: 0.7rem;
+            }
+        }
+
+        .project-content h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+        
+        @media (min-width: 768px) {
+            .project-content h4 {
+                font-size: 1.3rem;
+            }
+        }
+
+        .project-client {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+        }
+
+        /* Image Modal for Lightbox */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .image-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: zoom 0.3s;
+        }
+
+        @keyframes zoom {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        /* Clients Marquee - Responsive */
+        .clients {
+            padding: 3rem 0;
+            background: var(--light);
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .clients {
+                padding: 4rem 0;
+            }
+        }
+
+        .marquee {
+            display: flex;
+            gap: 2rem;
+            animation: scroll 30s linear infinite;
+            flex-wrap: nowrap;
+        }
+
+        .marquee-item {
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0.7;
+            transition: 0.3s;
+            padding: 0 0.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .marquee-item {
+                font-size: 1.2rem;
+            }
+        }
+
+        .marquee-item:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Contact Section - Responsive */
+        .contact {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        @media (min-width: 768px) {
+            .contact {
+                padding: 6rem 0;
+            }
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        .contact-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 1.8rem;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-card {
+                padding: 2.5rem;
+            }
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        @media (min-width: 576px) {
+            .contact-item {
+                flex-wrap: nowrap;
+            }
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        .contact-text h6 {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-text h6 {
+                font-size: 0.8rem;
+            }
+        }
+
+        .contact-text p {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-text p {
+                font-size: 1rem;
+            }
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #eef2f6;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-form input,
+            .contact-form textarea,
+            .contact-form select {
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .contact-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-form button {
+                padding: 1rem 2rem;
+            }
+        }
+
+        .contact-form button:hover {
+            background: var(--secondary);
+        }
+
+        /* Map Container */
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f6;
+            height: 250px;
+        }
+        
+        @media (min-width: 576px) {
+            .map-container {
+                height: 300px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .map-container {
+                height: 350px;
+                margin-top: 3rem;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .map-container {
+                height: 400px;
+            }
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer - Responsive */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            footer {
+                padding: 4rem 0 2rem;
+            }
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-logo {
+                font-size: 1.8rem;
+            }
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-links li {
+                margin-bottom: 0.8rem;
+            }
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            margin-right: 1.2rem;
+            font-size: 1.2rem;
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .copyright {
+                padding-top: 2rem;
+                margin-top: 3rem;
+                font-size: 0.9rem;
+                text-align: left;
+            }
+            
+            .copyright .text-md-end {
+                text-align: right !important;
+            }
+        }
+
+        /* Container padding for mobile */
+        .container {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        
+        @media (min-width: 576px) {
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+
+        /* Row gutters for mobile */
+        .row {
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+        
+        .row > [class*="col-"] {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .row {
+                margin-left: -15px;
+                margin-right: -15px;
+            }
+            
+            .row > [class*="col-"] {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor (desktop only) -->
+    <div class="custom-cursor d-none d-lg-block"></div>
+
+    <!-- Image Modal for Lightbox -->
+    <div id="imageModal" class="image-modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="Project Image">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">DIGITRON<span>AUTOMATION</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa fa-bars" style="color: var(--primary); font-size: 1.5rem;"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#capabilities">What we build</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Industrial Background -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-bg-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fa fa-microchip me-2"></i> Product Engineering Services
+            </div>
+            <h1>We build what you need — <span class="highlight">from concept to reality</span></h1>
+            <p>20+ years of expertise. Custom electronics, industrial displays, IoT solutions, and more — built for you.</p>
+            <div class="d-flex flex-column flex-sm-row justify-content-start">
+                <a href="#contact" class="btn-primary-custom">Start a conversation</a>
+                <a href="#projects" class="btn-outline-custom">See our work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Years</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Clients</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">7+</div>
+                        <div class="stat-label">Industries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-pattern"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <span class="section-tag">ABOUT US</span>
+                    <h2 class="section-title">Product engineering company with a passion for innovation</h2>
+                    <p class="mb-4" style="color: var(--text-muted);">Digitron Automation is a leading product engineering services company specializing in embedded system development and industrial solution integration. We provide reliable, customized solutions across all sectors — Private, Government, and Public.</p>
+                    <div class="about-card">
+                        <h4 class="mb-3" style="color: var(--primary);">Core expertise</h4>
+                        <div>
+                            <span class="expertise-pill"><i class="fa fa-wifi me-2"></i>IoT</span>
+                            <span class="expertise-pill"><i class="fa fa-microchip me-2"></i>Embedded</span>
+                            <span class="expertise-pill"><i class="fa fa-mobile me-2"></i>Mobile platforms</span>
+                            <span class="expertise-pill"><i class="fa fa-robot me-2"></i>Field automation</span>
+                            <span class="expertise-pill"><i class="fa fa-display me-2"></i>Industrial displays</span>
+                            <span class="expertise-pill"><i class="fa fa-chart-line me-2"></i>Monitoring systems</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="immggg.png" alt="Engineering lab" class="about-img img-fluid rounded-4 shadow" style="height: 470px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section id="capabilities" class="capabilities">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">WHAT WE BUILD</span>
+                <h2 class="section-title">Things we've made for people like you</h2>
+                <p class="section-subtitle">Every project is custom-built for your specific requirements</p>
+            </div>
+
+            <div class="capability-grid">
+                <!-- LED Displays -->
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fa fa-display"></i>
+                    </div>
+                    <h4>LED Display Systems</h4>
+                    <p>Industrial 7 Segment, Dot Matrix, and Jumbo Displays for status, time, temperature, and parameters.</p>
+                    <div class="tech-pills">
+                        <span class="tech-pill">RS485</span>
+                        <span class="tech-pill">Profinet</span>
+                        <span class="tech-pill">IoT</span>
+                    </div>
+                </div>
+
+                <!-- Data Loggers -->
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fa fa-database"></i>
+                    </div>
+                    <h4>Data Loggers</h4>
+                    <p>Distributed and portable data loggers with non-volatile memory and PC software.</p>
+                    <div class="tech-pills">
+                        <span class="tech-pill">Multi-channel</span>
+                        <span class="tech-pill">Real-time</span>
+                    </div>
+                </div>
+
+                <!-- Indicators -->
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fa fa-gauge-high"></i>
+                    </div>
+                    <h4>Industrial Indicators</h4>
+                    <p>Temperature, humidity, and flow indicators with totalizers. RTD/TC inputs, RS485.</p>
+                    <div class="tech-pills">
+                        <span class="tech-pill">RTD</span>
+                        <span class="tech-pill">4-20mA</span>
+                        <span class="tech-pill">Modbus</span>
+                    </div>
+                </div>
+
+                <!-- Safety Products -->
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fa fa-triangle-exclamation"></i>
+                    </div>
+                    <h4>Safety & Environmental</h4>
+                    <p>Dew point meters, chlorine gas detectors, CGWA-compliant groundwater recorders.</p>
+                    <div class="tech-pills">
+                        <span class="tech-pill">CGWA</span>
+                        <span class="tech-pill">Industrial safety</span>
+                    </div>
+                </div>
+
+                <!-- Custom Embedded -->
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fa fa-microchip"></i>
+                    </div>
+                    <h4>Custom Embedded</h4>
+                    <p>E-Toilet controllers, vending machines, battery rejuvenation, OT panels, drip irrigation.</p>
+                    <div class="tech-pills">
+                        <span class="tech-pill">IoT enabled</span>
+                        <span class="tech-pill">Touch-free</span>
+                    </div>
+                </div>
+
+                <!-- Railway -->
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fa fa-train"></i>
+                    </div>
+                    <h4>Railway Solutions</h4>
+                    <p>Train speedometers with data recording, energy monitoring, and fault memory.</p>
+                    <div class="tech-pills">
+                        <span class="tech-pill">RDSO</span>
+                        <span class="tech-pill">Railway</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries">
+        <div class="industries-pattern"></div>
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag" style="color: #ffb347;">INDUSTRIES</span>
+                <h2 class="section-title">Where we work</h2>
+            </div>
+
+            <div class="industry-grid">
+                <div class="industry-card">Process Industry</div>
+                <div class="industry-card">Chemical Industry</div>
+                <div class="industry-card">Automation Industry</div>
+                <div class="industry-card">Manufacturing</div>
+                <div class="industry-card">Pharmaceutical</div>
+                <div class="industry-card">Water Treatment</div>
+                <div class="industry-card">Food Industry</div>
+                <div class="industry-card">Railway</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IoT Section with Digital Background -->
+    <section class="iot-section">
+        <div class="iot-bg"></div>
+        <div class="iot-overlay"></div>
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag" style="color: #ffb347;">IOT CAPABILITIES</span>
+                <h2 class="section-title">End-to-end IoT solutions</h2>
+                <p style="color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto 2rem;">From hardware to dashboard — complete IoT implementation</p>
+            </div>
+
+            <div class="iot-grid">
+                <div class="iot-card">
+                    <i class="fa fa-microchip"></i>
+                    <h4>IoT Hardware</h4>
+                    <p>Custom devices with ESP32, ARM, GSM, WiFi, LoRa. Built for industrial environments.</p>
+                </div>
+                <div class="iot-card">
+                    <i class="fa fa-chart-scatter"></i>
+                    <h4>Real-time Dashboards</h4>
+                    <p>Live data visualization, historical trends, alerts — accessible from anywhere.</p>
+                </div>
+                <div class="iot-card">
+                    <i class="fa fa-cloud"></i>
+                    <h4>Cloud Integration</h4>
+                    <p>AWS IoT, Azure, or private cloud. Data logging, analytics, and API integration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section with Images -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">RECENT WORK</span>
+                <h2 class="section-title">Things we've built</h2>
+                <p class="section-subtitle">Real solutions for real clients</p>
+            </div>
+
+            <div class="project-grid">
+                <!-- E-Toilet -->
+                <div class="project-card" onclick="openModal('img1.jpg')">
+                    <div class="project-image">
+                        <img src="img1.jpg" alt="IoT Public E-Toilet">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tag">SMART CITY</div>
+                        <h4>IoT Public E-Toilet</h4>
+                        <p>Touch-free operation, hydrophobic coating, e-wallet enabled. For Pimpri Chinchwad Mahanagar Palika.</p>
+                        <div class="project-client"><i class="fa fa-building"></i> PCMC</div>
+                    </div>
+                </div>
+
+                <!-- Train Speedometer -->
+                <div class="project-card" onclick="openModal('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80')">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80" alt="Train Speedometer">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tag">RAILWAY</div>
+                        <h4>Train Speedometer</h4>
+                        <p>Microprocessor-based speed measurement, display, recording with fault memory.</p>
+                        <div class="project-client"><i class="fa fa-building"></i> Indian Railways</div>
+                    </div>
+                </div>
+
+                <!-- DWLR -->
+                <div class="project-card" onclick="openModal('https://images.unsplash.com/photo-1621451537084-4820c8c3c78b?auto=format&fit=crop&w=800&q=80')">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1621451537084-4820c8c3c78b?auto=format&fit=crop&w=800&q=80" alt="Ground Water Recorder">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tag">WATER</div>
+                        <h4>Ground Water Recorder</h4>
+                        <p>CGWA-compliant DWLR for groundwater monitoring using pressure sensors.</p>
+                        <div class="project-client"><i class="fa fa-building"></i> Parvati Water</div>
+                    </div>
+                </div>
+
+                <!-- Vending Machine -->
+                <div class="project-card" onclick="openModal('img33.png')">
+                    <div class="project-image">
+                        <img src="img33.png" alt="Cloth Bag Vending Machine">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tag">ENVIRONMENT</div>
+                        <h4>Cloth Bag Vending Machine</h4>
+                        <p>Fully automatic, coin-operated, 100 bag capacity.</p>
+                    </div>
+                </div>
+
+                <!-- Drip Irrigation -->
+                <div class="project-card" onclick="openModal('img4.png')">
+                    <div class="project-image">
+                        <img src="img4.png" alt="Drip Irrigation Automation">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tag">AGRICULTURE</div>
+                        <h4>Drip Irrigation Automation</h4>
+                        <p>Sensor-based automated irrigation with precise water delivery.</p>
+                    </div>
+                </div>
+
+                <!-- OT Panel -->
+                <div class="project-card" onclick="openModal('https://images.unsplash.com/photo-1666214280391-213ff3ac67e9?auto=format&fit=crop&w=800&q=80')">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1666214280391-213ff3ac67e9?auto=format&fit=crop&w=800&q=80" alt="Operation Theatre Panel">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tag">HEALTHCARE</div>
+                        <h4>Operation Theatre Panel</h4>
+                        <p>Central control for lighting, medical gas, temperature, and humidity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Marquee -->
+    <section class="clients">
+        <div class="marquee">
+            <span class="marquee-item">Cipla</span>
+            <span class="marquee-item">Serum</span>
+            <span class="marquee-item">JSW ISPAT</span>
+            <span class="marquee-item">JK Tyres</span>
+            <span class="marquee-item">ESSAR</span>
+            <span class="marquee-item">BMH</span>
+            <span class="marquee-item">Capital Controls</span>
+            <span class="marquee-item">Medineela</span>
+            <span class="marquee-item">Bulfro</span>
+            <span class="marquee-item">Orcatech</span>
+            <span class="marquee-item">E Square</span>
+            <span class="marquee-item">Creative Systems</span>
+            <span class="marquee-item">Prerna</span>
+            <span class="marquee-item">TSA</span>
+            <span class="marquee-item">Reworthy</span>
+            <span class="marquee-item">SM Polymer</span>
+        </div>
+    </section>
+
+    <!-- Contact Section with Map -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div>
+                    <span class="section-tag">CONTACT</span>
+                    <h2 class="section-title" style="font-size: 2.2rem;">Tell us what you need built</h2>
+                    <p class="text-muted mb-4">We respond within 24 hours with a technical assessment.</p>
+
+                    <div class="contact-card">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa fa-location-dot"></i></div>
+                            <div class="contact-text">
+                                <h6>Visit us</h6>
+                                <p>7/b, S No 4/3, 2nd Floor, Krushna and Ghodnadikar Tower,<br>Narhe Ambegoan Bk Road, Bhumkar Nagar, Narhe,<br>Pune - 411041, Maharashtra, India</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa fa-phone"></i></div>
+                            <div class="contact-text">
+                                <h6>Call us</h6>
+                                <p>+91 9370446043</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+                            <div class="contact-text">
+                                <h6>Email</h6>
+                                <p>digitronautomation@yahoo.com<br>rakesh_2k_2001@yahoo.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa fa-globe"></i></div>
+                            <div class="contact-text">
+                                <h6>Website</h6>
+                                <p>www.acronautomation.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <form class="contact-form" id="contactForm">
+                        <input type="text" placeholder="Your name / Company" required>
+                        <input type="email" placeholder="Email address" required>
+                        <input type="tel" placeholder="Phone number">
+                        <select>
+                            <option>I'm interested in...</option>
+                            <option>LED Display / Andon</option>
+                            <option>Data Logger / Indicators</option>
+                            <option>IoT Solution</option>
+                            <option>Custom Embedded</option>
+                            <option>Other</option>
+                        </select>
+                        <textarea rows="4" placeholder="Tell us about your requirements..."></textarea>
+                        <button type="submit">Send message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Google Map - Exact Location -->
+            <div class="map-container">
+                <!-- <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.912373237372!2d73.791234!3d18.456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2f3e5c5c5c5c5%3A0x123456789abcdef!2sNarhe%2C%20Pune%2C%20Maharashtra%20411041!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe> -->
+
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d35893.46936993374!2d73.79792121762242!3d18.455013966548368!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc29531ae44ae3b%3A0x805d4592a9030559!2sGhodnadikar%20Tower!5e0!3m2!1sen!2sin!4v1771677381048!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="footer-logo">DIGITRON<span>AUTOMATION</span></div>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Product engineering services • Embedded systems • Industrial automation • IoT solutions</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="Email"><i class="fa fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 mb-4">
+                    <h6 style="color: white;">Explore</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#capabilities">What we build</a></li>
+                        <li><a href="#projects">Work</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <h6 style="color: white;">Industries</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Pharmaceutical</a></li>
+                        <li><a href="#">Chemical</a></li>
+                        <li><a href="#">Manufacturing</a></li>
+                        <li><a href="#">Water Treatment</a></li>
+                        <li><a href="#">Railway</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 style="color: white;">Pune Office</h6>
+                    <p style="opacity: 0.7; font-size: 0.85rem;">7/b, S No 4/3, 2nd Floor,<br>Krushna and Ghodnadikar Tower,<br>Narhe Ambegoan Bk Road,<br>Bhumkar Nagar, Narhe,<br>Pune - 411041</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        © 2026 Digitron Automation. All rights reserved.
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <span>OEM | Embedded Systems | Industry 4.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Custom cursor (desktop only)
+        if (window.innerWidth >= 992) {
+            const cursor = document.querySelector('.custom-cursor');
+            if (cursor) {
+                document.addEventListener('mousemove', (e) => {
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                });
+            }
+        }
+
+        // Image Modal Functions
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+
+        function openModal(imgSrc) {
+            modal.classList.add('show');
+            modalImg.src = imgSrc;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
+                closeModal();
+            }
+        });
+
+        // Smooth scroll with offset for fixed navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after click
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Navbar active state on scroll with offset
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - navbarHeight - 50;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    if (navLink) {
+                        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                        navLink.classList.add('active');
+                    }
+                }
+            });
+            
+            // Highlight home when at top
+            if (scrollY < 100) {
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                document.querySelector('.nav-link[href="#home"]')?.classList.add('active');
+            }
+        });
+
+        // Form submission prevention (for demo)
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! We will respond within 24 hours.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
